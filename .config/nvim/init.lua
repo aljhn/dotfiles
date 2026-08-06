@@ -76,6 +76,8 @@ vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>")
 
 vim.keymap.set("i", "<C-s>", vim.lsp.buf.signature_help, { desc = "Signature help" })
 
+vim.keymap.set("n", "<space>e", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
+
 vim.keymap.set("n", "<leader>w", function()
     vim.wo.wrap = not vim.wo.wrap
 end, { desc = "Toggle text [W]rapping" })
