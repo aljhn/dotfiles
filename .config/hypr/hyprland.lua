@@ -28,7 +28,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
--- local terminal    = "alacritty"
+-- local terminal    = "foot"
 -- local fileManager = "thunar"
 -- local menu        = "rofi"
 
@@ -272,8 +272,8 @@ hl.gesture({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd([[alacritty --working-directory "$(hyprcwd)"]]))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd([[alacritty --working-directory "$(hyprcwd)"]]))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd([[foot --working-directory="$(hyprcwd)"]]))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd([[foot --working-directory "$(hyprcwd)"]]))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))

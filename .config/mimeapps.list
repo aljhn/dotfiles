@@ -34,3 +34,4 @@ application/x-extension-xhtml=zen.desktop;
 application/x-extension-xht=zen.desktop;
 x-scheme-handler/mailto=userapp-Thunderbird-HPA552.desktop;
 x-scheme-handler/mid=userapp-Thunderbird-HPA552.desktop;
+image/png=gimp.desktop;
