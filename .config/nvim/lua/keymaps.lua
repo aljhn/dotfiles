@@ -20,11 +20,18 @@ vim.keymap.set("n", "<leader>w", function()
     vim.wo.wrap = not vim.wo.wrap
 end, { desc = "Toggle text [W]rapping" })
 
+vim.keymap.set("n", "<leader>gb", function()
+    require("gitsigns").blame_line()
+end, { desc = "[G]it [B]lame" })
+
 
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
 vim.keymap.set("i", "<C-s>", vim.lsp.buf.signature_help, { desc = "Signature help" })
 
-vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { desc = "[F]ormat buffer" })
+vim.keymap.set("n", "<leader>cf", function()
+    vim.lsp.buf.format({async = true})
+end, { desc = "[F]ormat buffer" })
+
 vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "[R]ename symbol" })
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
 

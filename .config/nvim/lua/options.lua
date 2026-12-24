@@ -43,9 +43,9 @@ vim.opt.encoding = "utf-8"
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.writebackup = false
-vim.opt.updatetime = 200
-vim.opt.timeoutlen = 500
-vim.opt.ttimeoutlen = 0
+vim.opt.updatetime = 100
+vim.opt.timeoutlen = 200
+vim.opt.ttimeoutlen = 50
 vim.opt.autoread = true
 vim.opt.autowrite = false
 

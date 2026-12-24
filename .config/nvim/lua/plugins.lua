@@ -117,14 +117,3 @@ vim.api.nvim_create_autocmd("FileType", {
 
 require("nvim-autopairs").setup({})
 require("nvim-ts-autotag").setup({})
-
--- require("gitsigns").setup({
---     signs = {
---         add = { text = "│" },
---         change = { text = "│" },
---         delete = { text = "_" },
---         topdelete = { text = "‾" },
---         changedelete = { text = "~" },
---         untracked = { text = "┆" },
---     },
--- })
