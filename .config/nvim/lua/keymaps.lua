@@ -24,6 +24,12 @@ vim.keymap.set("n", "<leader>gb", function()
     require("gitsigns").blame_line()
 end, { desc = "[G]it [B]lame" })
 
+vim.keymap.set("n", "<leader>ih", function()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
+    vim.lsp.inlay_hint.enable(not enabled, { bufnr = bufnr })
+end, { desc = "Toggle [I]nlay [H]ints" })
+
 
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
 vim.keymap.set("i", "<C-s>", vim.lsp.buf.signature_help, { desc = "Signature help" })

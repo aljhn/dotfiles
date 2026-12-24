@@ -13,22 +13,24 @@ vim.pack.add({
     { src = "https://github.com/saghen/blink.indent" },
     { src = "https://github.com/windwp/nvim-autopairs" },
     { src = "https://github.com/windwp/nvim-ts-autotag" },
+    { src = "https://github.com/saghen/blink.lib" },
+    { src = "https://github.com/Saghen/blink.cmp" },
 })
 
-require("kanagawa").setup({
-    transparent = true,
-})
-vim.cmd.colorscheme("kanagawa")
-vim.api.nvim_set_hl(0, "Visual", {
-    bg = "#2d4f67",
-})
-
--- require("nightfox").setup({
---     options = {
---         transparent = true
---     }
+-- require("kanagawa").setup({
+--     transparent = true,
 -- })
--- vim.cmd.colorscheme("nordfox")
+-- vim.cmd.colorscheme("kanagawa")
+-- vim.api.nvim_set_hl(0, "Visual", {
+--     bg = "#2d4f67",
+-- })
+
+require("nightfox").setup({
+    options = {
+        transparent = true
+    }
+})
+vim.cmd.colorscheme("nordfox")
 
 require("fzf-lua").setup({})
 
@@ -117,3 +119,37 @@ vim.api.nvim_create_autocmd("FileType", {
 
 require("nvim-autopairs").setup({})
 require("nvim-ts-autotag").setup({})
+
+require("blink.cmp").build():pwait()
+require("blink.cmp").setup({
+    keymap = {
+        preset = "enter",
+
+        ["<CR>"] = {
+            function(cmp)
+                return cmp.accept({
+                    callback = function()
+                        vim.schedule(function()
+                            require("blink.cmp").show_signature()
+                        end)
+                    end,
+                })
+            end,
+            "fallback",
+        },
+    },
+    completion = {
+        list = {
+            selection = {
+                preselect = true,
+                auto_insert = false,
+            },
+        },
+        documentation = {
+            auto_show = true,
+        },
+    },
+    signature = {
+        enabled = true,
+    },
+})

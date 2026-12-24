@@ -49,5 +49,6 @@ vim.opt.ttimeoutlen = 50
 vim.opt.autoread = true
 vim.opt.autowrite = false
 
-vim.opt.completeopt = "menu,noinsert,fuzzy,nosort"
-vim.opt.autocomplete = true
+-- vim.opt.completeopt = "menu,noinsert,fuzzy,nosort"
+-- vim.opt.autocomplete = true
+vim.opt.autocomplete = false
